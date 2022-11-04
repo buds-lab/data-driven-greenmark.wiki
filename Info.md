@@ -1,5 +1,7 @@
 The `GM_buildings_raw_3583.csv` dataset consists of 3583 entries and is obtained from BCA's Super Low Energy Building (SLEB) [website](https://www.sleb.sg/Building/GreenMarkBuildingsDirectory). Of these, 137 entries do not have a building type given from the website.
 
+Note that the raw file has 3584 entries but there was an issue loading one of the entry, hence, there is a total of 3583 entries. 
+
 There are 23 building types stated on the website. Buildings with building type 'Residential' and 'Public Housing' are filtered out. There are also no buildings with type 'Rapid Transit System' from the website. The remaining 20 building types are consolidated into 6 main types for simplicity:
 
 | Consolidated building type | Building type given from website |
@@ -22,7 +24,7 @@ The grouping of building types is done in `add_cols_3583.ipynb`.
 
 3. `scrape_url.py`
     - To scrape the details of each building from each URL and create a csv file for the dataset
-    - Resulting dataset: `GM_buildings_raw.csv` (This is the new dataset)
+    - Resulting dataset: `GM_buildings_raw_3583.csv` (This is the new dataset)
 
 4. `format_df.ipynb`
     - To format the dataset according to `bca_greenmark_bdgs_cleaned.csv`: 
@@ -53,10 +55,10 @@ The grouping of building types is done in `add_cols_3583.ipynb`.
 **The final resulting dataset `GM_given_types_cleaned_3583.csv` has 3593 - 2 - 410 - 73 - 1385 - 137 = 1586 entries. This data is used for the plots.**
 
 **Datasets** (data-driven-greenmark/Datasets/):
-1. `GM_buildings_raw.csv` - dataset from website with little formatting (3583 entries)
+1. `GM_buildings_raw_3583.csv` - dataset from website with little formatting (3583 entries)
 2. `GM_buildings_formatted.csv` - dataset from website after renaming, cleaning and formatting done in `format_df.ipynb` (3583 entries).
-3. `GM_new_types_3583.csv` - Dataset after including column for building types (3583 entries), done in `merge_all_types.py`.
-4. `GM_given_types_cleaned_3583.csv` - Dataset after further formatting done in `add_cols.ipynb` (1586 entries). **This will be used for the plots**. 
+3. `GM_new_types_3583.csv` - Dataset after including columns for building types (3583 entries), done in `merge_all_types.py`.
+4. `GM_given_types_cleaned_3583.csv` - Dataset after further formatting done in `add_cols_3583.ipynb`. **This will be used for the plots**. 
 
 **How the data is scraped and formatted from the SLEB website:**
 1. Run `scrape_directory.py` to obtain the URLS of each building using the Selenium library (Time taken: approximately 5 hours)
@@ -67,7 +69,7 @@ The grouping of building types is done in `add_cols_3583.ipynb`.
 6. Run `merge_all_types.py`to merge all the buildings of different types into one file and add the building type column. This will create `GM_new_types_3583.csv`.
 
 **Notebooks plots, frequency analysis and comparison tool** (data-driven-greenmark/Plots notebook/):
-1. `plots_website_given_types_3583.ipynb` - Plots involving only buildings with a given type in `GM_given_types_cleaned.csv`, except for the plot on "Number of Buildings By Rating over time", which includes all 3583 buildings.
+1. `plots_website_given_types_3583.ipynb` - Plots involving only buildings with a given type in `GM_given_types_cleaned_3583.csv`, except for the plot on "Number of Buildings By Rating over time", which includes all 3583 buildings.
 
 ### Info on Plots
 
